@@ -1,0 +1,17 @@
+# Visual Studio y .NET
+.vs/
+[Bb]in/
+[Oo]bj/
+packages/
+*.user
+*.suo
+*.rsuser
+
+# Bases de datos: se versionan los scripts, no los archivos binarios
+*.bak
+*.mdf
+*.ldf
+
+# Sistema
+Thumbs.db
+Desktop.ini
