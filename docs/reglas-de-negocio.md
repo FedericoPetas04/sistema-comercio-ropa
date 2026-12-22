@@ -14,7 +14,7 @@ Los códigos `RN..` son los que aparecen en los comentarios del código.
 | Vender, consultar ventas y reimprimir | ✔ | ✔ |
 | Anular ventas | ✔ | ✘ |
 | Clientes: alta y modificación | ✔ | ✔ |
-| Clientes: baja | ✔ | ✘ |
+| Clientes: baja y reactivación | ✔ | ✘ |
 | Productos | ✔ | Solo consulta |
 | Categorías, talles, colores y métodos de pago | ✔ | ✘ |
 | Reportes | ✔ | ✔ |
@@ -24,7 +24,7 @@ Los códigos `RN..` son los que aparecen en los comentarios del código.
 ## Datos maestros
 
 - **RN05. Baja lógica.** Clientes, productos, listas y usuarios se desactivan. No se borran y siguen en las ventas anteriores.
-- **RN06. Consumidor final.** Es el cliente 1, el predeterminado al vender, y no se puede dar de baja.
+- **RN06. Consumidor final.** Es el cliente 1, el predeterminado al vender, y no se puede dar de baja, ni con *Eliminar* ni desde *Modificar*.
 - **RN07. CUIT/DNI.** Es opcional, pero no se repite. CUIT de 11 dígitos, DNI de 7 u 8.
 - **RN08. Producto.** Es la combinación de prenda, talle y color, y no se repite. El código de barras es opcional y único.
 - **RN09. Precios.** El de venta es mayor que 0 y **ya incluye el IVA**. Si es menor que el costo, el programa avisa pero deja guardar.

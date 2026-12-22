@@ -7,7 +7,7 @@ using ComercioRopa.Utilidades;
 
 namespace ComercioRopa.Formularios
 {
-    /// <summary>C · ABM de clientes. Baja: solo ADMIN.</summary>
+    /// <summary>C · ABM de clientes. Baja y reactivación: solo ADMIN.</summary>
     public partial class frmClientes : Form
     {
         // Modos: mirar, nuevo, modificar
@@ -232,7 +232,8 @@ namespace ComercioRopa.Formularios
             bool filaActiva = hayFila && Convert.ToBoolean(Grilla.Valor(dgvClientes, "activo"));
 
             grpDatos.Enabled = editando;
-            chkActivo.Enabled = modo == Modo.Edicion;   // el alta nace activa
+            // Activo: mismo permiso que Eliminar (el alta nace activa)
+            chkActivo.Enabled = modo == Modo.Edicion && Sesion.EsAdmin && id != IdConsumidorFinal;
             dgvClientes.Enabled = !editando;
             txtBuscar.Enabled = !editando;
             chkVerInactivos.Enabled = !editando;

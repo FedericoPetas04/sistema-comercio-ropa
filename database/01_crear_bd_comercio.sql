@@ -509,6 +509,8 @@ CREATE PROCEDURE spu_updateCliente
 AS
 BEGIN
     SET NOCOUNT ON;
+    IF @id_cliente = 1 AND @activo = 0
+        THROW 50020, 'El cliente CONSUMIDOR FINAL no se puede dar de baja.', 1;
     UPDATE clientes
     SET razon_social = @razon_social,
         cuit_dni     = NULLIF(@cuit_dni, ''),
@@ -754,7 +756,13 @@ BEGIN
     BEGIN TRY
         BEGIN TRAN;
 
-        IF NOT EXISTS (SELECT 1 FROM ventas WHERE id_venta = @id_venta AND estado = 'CERRADA')
+        -- Primero cambia el estado: si dos PC anulan la misma venta a la vez, la segunda
+        -- espera, ya no la encuentra CERRADA y el stock se devuelve una sola vez
+        UPDATE ventas
+        SET estado = 'ANULADA', fecha_anulacion = GETDATE(), motivo_anulacion = @motivo
+        WHERE id_venta = @id_venta AND estado = 'CERRADA';
+
+        IF @@ROWCOUNT = 0
             THROW 50036, 'Solo se pueden anular ventas CERRADAS.', 1;
 
         -- Devuelve el stock de todos los renglones (UPDATE con JOIN = sirve para N filas)
@@ -763,10 +771,6 @@ BEGIN
         FROM productos p
         JOIN detalle_ventas d ON d.id_producto = p.id_producto
         WHERE d.id_venta = @id_venta;
-
-        UPDATE ventas
-        SET estado = 'ANULADA', fecha_anulacion = GETDATE(), motivo_anulacion = @motivo
-        WHERE id_venta = @id_venta;
 
         COMMIT;
     END TRY

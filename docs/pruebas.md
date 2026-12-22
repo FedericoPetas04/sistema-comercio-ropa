@@ -35,6 +35,7 @@ El repositorio no incluye pruebas automatizadas. La verificación es este recorr
 | Qué hacer | Qué tiene que pasar |
 |---|---|
 | Elegir CONSUMIDOR FINAL | *Eliminar* está deshabilitado |
+| Modificar CONSUMIDOR FINAL | *Activo* está deshabilitado. Cancelar |
 | Nuevo: LA PERCHA S.R.L., Responsable Inscripto, CUIT `123` | Pide 11 dígitos, o 7 u 8 para DNI |
 | CUIT `30714523682`, email `ventas@laperchacom` | Avisa que el email no es válido |
 | Email `ventas@lapercha.com` | Avisa que el CUIT ya existe |
@@ -104,6 +105,7 @@ En el menú quedan 2 ventas, $ 212.500,00 y 9 productos con stock bajo.
 | Resetear la clave de `cajera` a `reset1` | No pide la anterior |
 | **Cambiar usuario** y entrar con `cajera1` | Rechaza la clave vieja. Con `reset1` entra |
 | Mirar los menús | No están Backup, listas ni Usuarios |
+| Modificar un cliente | *Activo* está deshabilitado. Cancelar |
 | Abrir Productos | Solo consulta |
 | Vender una gorra | Venta Nº 00000003 a nombre de la cajera |
 | Abrir la consulta de ventas | No existe el botón *Anular* |

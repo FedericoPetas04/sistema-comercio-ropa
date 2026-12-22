@@ -64,7 +64,7 @@ FROM productos WITH (UPDLOCK, ROWLOCK)
 WHERE id_producto = @id_producto AND activo = 1;
 ```
 
-`spu_anularVenta` abre su propia transacción: devuelve el stock de todos los renglones y guarda la fecha y el motivo.
+`spu_anularVenta` abre su propia transacción: marca la venta como anulada, con la fecha y el motivo, y devuelve el stock de todos los renglones. El cambio de estado va primero y solo se aplica si la venta sigue cerrada: si dos PC la anulan a la vez, la segunda recibe el error 50036 y el stock se devuelve una sola vez.
 
 ### Errores propios
 
